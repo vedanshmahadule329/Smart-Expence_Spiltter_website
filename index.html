@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartExpense | Split Smarter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <span>SmartExpense</span>
+            </div>
+
+            <p class="nav-label">MENU</p>
+            <a href="#dashboard" class="nav active">▦ &nbsp; Dashboard</a>
+            <a href="#expenses" class="nav">↗ &nbsp; Transactions</a>
+            <a href="#friends" class="nav">♧ &nbsp; Friends</a>
+            <a href="#settlements" class="nav">⇄ &nbsp; Settlements</a>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">V</div>
+                    <div>
+                        <b>My Workspace</b>
+                        <small>Personal Account</small>
+                    </div>
+                </div>
+                <p>SmartExpense v1.0</p>
+            </div>
+        </aside>
+
+        <main class="main" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PERSONAL FINANCE</p>
+                    <h1>Expense Dashboard</h1>
+                    <p class="subheading">Manage your money. Keep friendships happy.</p>
+                </div>
+                <button class="top-btn" onclick="scrollToExpense()">＋ Add Expense</button>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <span class="welcome-tag">✦ SMART MONEY MANAGEMENT</span>
+                    <h2>Split bills.<br><span>Not friendships.</span></h2>
+                    <p>Track shared expenses and settle up without the confusion.</p>
+                </div>
+                <div class="welcome-art">💸</div>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-top"><span>Total Expenses</span><span>↗</span></div>
+                    <h2 id="totalSpent">₹0.00</h2>
+                    <small>All group expenses</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top"><span>Transactions</span><span>⇄</span></div>
+                    <h2 id="totalTransactions">0</h2>
+                    <small>Recorded payments</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top"><span>Group Members</span><span>♧</span></div>
+                    <h2 id="totalMembers">0</h2>
+                    <small>People in your group</small>
+                </div>
+            </section>
+
+            <section class="content-grid">
+
+                <div class="panel" id="expenseFormPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Add New Expense</h3>
+                            <p>Record a shared payment</p>
+                        </div>
+                        <span class="heading-icon">＋</span>
+                    </div>
+
+                    <form id="expenseForm">
+                        <label>Expense Description</label>
+                        <input id="description" type="text" placeholder="e.g. Dinner, Trip, Shopping" required>
+
+                        <div class="two-fields">
+                            <div>
+                                <label>Amount (₹)</label>
+                                <input id="amount" type="number" min="0.01" step="0.01" placeholder="1500" required>
+                            </div>
+                            <div>
+                                <label>Paid By</label>
+                                <select id="payer" required>
+                <option value="">Select friend</option>
+              </select>
+                            </div>
+                        </div>
+
+                        <label>Split Between</label>
+                        <div id="participants" class="participants">
+                            <p class="muted">Add friends first.</p>
+                        </div>
+
+                        <button class="primary-btn" type="submit">Add Transaction →</button>
+                    </form>
+                </div>
+
+                <div class="panel" id="friends">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Group Members</h3>
+                            <p>Manage your friends</p>
+                        </div>
+                        <span class="heading-icon">♧</span>
+                    </div>
+
+                    <form id="friendForm" class="friend-form">
+                        <input id="friendName" type="text" placeholder="Enter friend name" required>
+                        <button class="add-btn" type="submit">Add</button>
+                    </form>
+
+                    <div id="friendsList" class="friends-list">
+                        <p class="muted">No members added yet.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="content-grid lower-grid">
+
+                <div class="panel" id="expenses">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Transactions</h3>
+                            <p>Your expense activity</p>
+                        </div>
+                        <span class="heading-icon">↗</span>
+                    </div>
+                    <div id="expenseList">
+                        <p class="muted">No transactions yet.</p>
+                    </div>
+                </div>
+
+                <div class="panel" id="settlements">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Member Balances</h3>
+                            <p>Current financial position</p>
+                        </div>
+                        <span class="heading-icon">◎</span>
+                    </div>
+                    <div id="balances">
+                        <p class="muted">Add friends to see balances.</p>
+                    </div>
+
+                    <div class="settlement-heading">
+                        <h3>Settlement Summary</h3>
+                        <span class="settlement-icon">⇄</span>
+                    </div>
+                    <div id="settlementsList">
+                        <p class="muted">No settlements yet.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer>
+                <span>SmartExpense Splitter</span>
+                <span>Made with ♥ using HTML, CSS & JavaScript</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
